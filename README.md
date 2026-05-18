@@ -21,34 +21,34 @@ Die Anwendung soll private Texte lokal verarbeiten, ohne sie an externe Online-K
 
 **Geplanter Funktionsumfang:**
 
-mindestens 10 Beispieltexte erfassen und lokal speichern
+- mindestens 10 Beispieltexte erfassen und lokal speichern
 
-mindestens 3 verschiedene Textarten verwenden
+- mindestens 3 verschiedene Textarten verwenden
 
-Profilerstellung bzw. Training starten und Status anzeigen
+- Profilerstellung bzw. Training starten und Status anzeigen
 
-verständliche Fehlermeldung bei Problemen anzeigen
+- verständliche Fehlermeldung bei Problemen anzeigen
 
-Schreibprofil mit Merkmalen wie Wortschatz, Ton, Satzlänge und Formalität erstellen
+- Schreibprofil mit Merkmalen wie Wortschatz, Ton, Satzlänge und Formalität erstellen
 
-neutralen Text in den gelernten Stil umformulieren
+- neutralen Text in den gelernten Stil umformulieren
 
-neuen Text im gelernten Stil generieren
+- neuen Text im gelernten Stil generieren
 
-Top-10 häufige Wörter aus den Trainingsdaten anzeigen
+- Top-10 häufige Wörter aus den Trainingsdaten anzeigen
 
-generierten Output mit dem Trainingswortschatz vergleichen
+- generierten Output mit dem Trainingswortschatz vergleichen
 
 
 **Geplante Technologien:**
 
-Python
+- Python
 
-Streamlit für die lokale Oberfläche
+- Streamlit für die lokale Oberfläche
 
-kleines lokales Sprachmodell, aktuell geplant: Gemma 3 4B Instruct
+- kleines lokales Sprachmodell, aktuell geplant: Gemma 3 4B Instruct
 
-lokale Speicherung über Dateien oder kleine lokale Datenbank
+- lokale Speicherung über Dateien oder kleine lokale Datenbank
 
 
 **Projektstatus:**
@@ -56,16 +56,15 @@ Das Projekt befindet sich aktuell im Übergang von Planen und Entscheiden zu Rea
 
 Bereits ausgearbeitet:
 
-
 **Projektantrag:**
 
-Anforderungsanalyse
+- Anforderungsanalyse
 
-Zeitplan und Arbeitsjournal
+- Zeitplan und Arbeitsjournal
 
-Planung mit Testkonzept und Systemdiagramm
+- Planung mit Testkonzept und Systemdiagramm
 
-Technologieentscheid mit Präferenzmatrix und Nutzwertanalyse
+- Technologieentscheid mit Präferenzmatrix und Nutzwertanalyse
 
 
 Die eigentliche Anwendungsimplementierung wird im nächsten Projektschritt aufgebaut.
@@ -74,15 +73,15 @@ Die eigentliche Anwendungsimplementierung wird im nächsten Projektschritt aufge
 
 Das geplante System besteht aus:
 
-einer lokalen Benutzeroberfläche
+- einer lokalen Benutzeroberfläche
 
-lokal gespeicherten Trainingsdaten
+- lokal gespeicherten Trainingsdaten
 
-einem einfachen Schreibprofil
+- einem einfachen Schreibprofil
 
-einem lokalen Sprachmodell
+- einem lokalen Sprachmodell
 
-Ausgaben für Personifizieren, Neuer Text und Testauswertung
+- Ausgaben für Personifizieren, Neuer Text und Testauswertung
 
 
 **Dokumentation im Repository
@@ -96,15 +95,15 @@ LA 306 7708 Entscheiden
 **Datenschutz und Abgrenzung
 Wichtige Projektprinzipien:**
 
-keine Cloud-Hauptlösung
+- keine Cloud-Hauptlösung
 
-keine externe Online-KI als Hauptverarbeitung
+- keine externe Online-KI als Hauptverarbeitung
 
-kein Login-System
+- kein Login-System
 
-keine Mehrbenutzerverwaltung
+- keine Mehrbenutzerverwaltung
 
-keine vollständige Neuentwicklung eines eigenen Sprachmodells
+- keine vollständige Neuentwicklung eines eigenen Sprachmodells
 
 
 **Team:**
