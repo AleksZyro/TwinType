@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.streamlit/
+*.egg-info/
+.env
+
+_streamlit_stderr.log
+_streamlit_stdout.log
