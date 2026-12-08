@@ -63,6 +63,17 @@ def extract_text(filename: str, raw: bytes) -> str:
 
 # ---------------------------------------------------------------- Segmentierung
 
+def _bounded_chunks(text: str, limit: int):
+    while len(text) > limit:
+        boundary = text.rfind(" ", 0, limit + 1)
+        if boundary <= 0:
+            boundary = limit
+        yield text[:boundary].strip()
+        text = text[boundary:].strip()
+    if text:
+        yield text
+
+
 def split_into_examples(text: str, mode: str = "paragraph",
                         min_chars: int = MIN_CHARS, max_chars: int = MAX_CHARS) -> list[str]:
     """Segmentiert Rohtext in Beispiele.
@@ -70,10 +81,14 @@ def split_into_examples(text: str, mode: str = "paragraph",
     mode="paragraph": Split an Absätzen, lange Absätze an Satzgrenzen.
     mode="line": Jede Zeile ein Beispiel.
     """
+    if not 0 < min_chars <= max_chars:
+        raise ValueError("Expected 0 < min_chars <= max_chars")
     text = clean_invisibles(text)
 
     if mode == "line":
-        return [ln.strip() for ln in text.split("\n") if len(ln.strip()) >= min_chars]
+        return [chunk for line in text.split("\n")
+                for chunk in _bounded_chunks(line.strip(), max_chars)
+                if len(chunk) >= min_chars]
 
     examples = []
     for para in re.split(r"\n\s*\n", text):
@@ -87,8 +102,9 @@ def split_into_examples(text: str, mode: str = "paragraph",
 
         # Zu lang → an Satzgrenzen splitten
         current = ""
-        for sentence in re.split(r"(?<=[.!?])\s+", para):
-            if len(current) + len(sentence) + 1 <= max_chars:
+        for sentence in (chunk for part in re.split(r"(?<=[.!?])\s+", para)
+                         for chunk in _bounded_chunks(part, max_chars)):
+            if len((current + sentence).strip()) <= max_chars:
                 current += sentence + " "
             else:
                 if len(current.strip()) >= min_chars:
