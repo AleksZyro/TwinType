@@ -65,7 +65,7 @@ def extract_text(filename: str, raw: bytes) -> str:
 
 def _bounded_chunks(text: str, limit: int):
     while len(text) > limit:
-        boundary = text.rfind(" ", 0, limit + 1)
+        boundary = max((index for index, char in enumerate(text[:limit + 1]) if char.isspace()), default=0)
         if boundary <= 0:
             boundary = limit
         yield text[:boundary].strip()
